@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Water Quality Monitor{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <h1>Water Quality Monitor</h1>
+    <nav>
+      <a href="{{ url_for('index') }}" class="{{ 'active' if page == 'dashboard' else '' }}">Dashboard</a>
+      <a href="{{ url_for('settings') }}" class="{{ 'active' if page == 'settings' else '' }}">Settings</a>
+    </nav>
+    <div class="status-box">
+      <span id="link" class="muted">Connecting...</span>
+      <span id="overall" class="badge st-nodata">NO DATA</span>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    Educational monitoring prototype with hobby-grade sensors. Readings are approximate and must be
+    calibrated. It is not a certified instrument and must not be used to decide whether water is safe to drink.
+  </footer>
+
+  <script src="{{ url_for('static', filename='common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

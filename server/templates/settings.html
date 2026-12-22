@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Settings - Water Quality Monitor{% endblock %}
+{% block content %}
+<div id="msg" class="notice hidden" role="status"></div>
+
+<section class="card">
+  <h2>Alarm limits</h2>
+  <p class="muted">A reading outside its limits for 3 readings in a row raises an alarm (red LED and buzzer on the Arduino).
+    These are example values. Choose limits that suit your use (aquarium, aquaculture, garden, ...).</p>
+  <form id="limits-form" class="form-grid">
+    <label for="f-ph_min">pH minimum</label><input id="f-ph_min" type="number" step="0.1" required>
+    <label for="f-ph_max">pH maximum</label><input id="f-ph_max" type="number" step="0.1" required>
+    <label for="f-tds_max">TDS maximum (ppm)</label><input id="f-tds_max" type="number" step="1" required>
+    <label for="f-turb_max">Turbidity maximum (NTU)</label><input id="f-turb_max" type="number" step="1" required>
+    <label for="f-temp_min">Temperature minimum (°C)</label><input id="f-temp_min" type="number" step="0.5" required>
+    <label for="f-temp_max">Temperature maximum (°C)</label><input id="f-temp_max" type="number" step="0.5" required>
+    <div></div><button type="submit" class="button primary">Save limits</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Live sensor voltages</h2>
+  <p class="muted">Use these while calibrating. Wait until the number stops moving before you capture.</p>
+  <dl class="volts">
+    <div><dt>pH probe</dt><dd><span id="v-ph">--</span> V</dd></div>
+    <div><dt>TDS probe</dt><dd><span id="v-tds">--</span> V</dd></div>
+    <div><dt>Turbidity</dt><dd><span id="v-turb">--</span> V</dd></div>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>Calibration</h2>
+
+  <h3>pH (two-point)</h3>
+  <p class="muted">Rinse the probe, put it in the pH 7 buffer, wait about a minute, then capture. Repeat with a pH 4 (or pH 10) buffer.</p>
+  <div class="button-row">
+    <button class="button" data-cal="ph" data-point="7">Capture pH 7</button>
+    <button class="button" data-cal="ph" data-point="4">Capture pH 4</button>
+    <button class="button" data-cal="ph" data-point="10">Capture pH 10</button>
+  </div>
+
+  <h3>TDS</h3>
+  <p class="muted">Put the probe in a standard solution (or compare against a trusted meter) and enter its value.</p>
+  <div class="button-row">
+    <input id="known-ppm" type="number" min="10" max="10000" step="1" value="342" aria-label="Known TDS in ppm">
+    <span class="muted">ppm</span>
+    <button class="button" data-cal="tds">Capture TDS</button>
+  </div>
+
+  <h3>Turbidity</h3>
+  <p class="muted">Submerge the sensor in clean, clear water and capture it as the zero point.</p>
+  <div class="button-row">
+    <button class="button" data-cal="turbidity">Capture clear water</button>
+  </div>
+
+  <h3>Stored calibration</h3>
+  <dl class="volts">
+    <div><dt>pH 7 voltage</dt><dd id="c-ph_v7">--</dd></div>
+    <div><dt>pH slope (V/pH)</dt><dd id="c-ph_slope">--</dd></div>
+    <div><dt>TDS factor</dt><dd id="c-tds_factor">--</dd></div>
+    <div><dt>Clear-water voltage</dt><dd id="c-turb_clear_v">--</dd></div>
+  </dl>
+  <div class="button-row">
+    <button class="button danger" data-cal="reset">Reset to defaults</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='settings.js') }}"></script>
+{% endblock %}

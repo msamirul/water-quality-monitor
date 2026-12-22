@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Water Quality Monitor{% endblock %}
+{% block content %}
+<section class="cards" aria-label="Current readings">
+  <article class="card reading" data-param="ph">
+    <h2>pH</h2>
+    <div class="value"><span class="num">--</span><span class="unit"></span></div>
+    <div class="meta"><span class="badge st-nodata state">NO DATA</span><span class="limit muted"></span></div>
+  </article>
+  <article class="card reading" data-param="tds">
+    <h2>TDS</h2>
+    <div class="value"><span class="num">--</span><span class="unit">ppm</span></div>
+    <div class="meta"><span class="badge st-nodata state">NO DATA</span><span class="limit muted"></span></div>
+  </article>
+  <article class="card reading" data-param="turbidity">
+    <h2>Turbidity <span class="muted small">approx.</span></h2>
+    <div class="value"><span class="num">--</span><span class="unit">NTU</span></div>
+    <div class="meta"><span class="badge st-nodata state">NO DATA</span><span class="limit muted"></span></div>
+  </article>
+  <article class="card reading" data-param="temperature">
+    <h2>Temperature</h2>
+    <div class="value"><span class="num">--</span><span class="unit">°C</span></div>
+    <div class="meta"><span class="badge st-nodata state">NO DATA</span><span class="limit muted"></span></div>
+  </article>
+  <article class="card reading" data-param="level">
+    <h2>Water level</h2>
+    <div class="value"><span class="num">--</span><span class="unit"></span></div>
+    <div class="meta"><span class="badge st-nodata state">NO DATA</span><span class="limit muted">float switch</span></div>
+  </article>
+</section>
+
+<section class="toolbar">
+  <label for="range">History</label>
+  <select id="range">
+    <option value="15">Last 15 minutes</option>
+    <option value="60" selected>Last hour</option>
+    <option value="360">Last 6 hours</option>
+    <option value="1440">Last 24 hours</option>
+    <option value="10080">Last 7 days</option>
+  </select>
+  <a id="export" class="button" href="/export.csv?minutes=60">Download CSV</a>
+</section>
+
+<section class="charts" aria-label="History charts">
+  <article class="card chart" data-chart="ph"><h2>pH</h2><canvas></canvas></article>
+  <article class="card chart" data-chart="tds"><h2>TDS (ppm)</h2><canvas></canvas></article>
+  <article class="card chart" data-chart="turbidity"><h2>Turbidity (NTU, approx.)</h2><canvas></canvas></article>
+  <article class="card chart" data-chart="temperature"><h2>Temperature (°C)</h2><canvas></canvas></article>
+</section>
+
+<section class="card">
+  <h2>Recent alerts</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Time</th><th>Parameter</th><th>Level</th><th>Details</th></tr></thead>
+      <tbody id="alerts"><tr><td colspan="4" class="muted">No alerts recorded.</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}
